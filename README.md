@@ -1,37 +1,28 @@
-# 703. Kth Largest Element in a Stream
+# 215. Kth Largest Element in an Array
 
-**Difficulty:** Easy
+**Difficulty:** Medium
 
-Design a class to find the `k`th largest element in a stream. Note that it is the `k`th largest element in the sorted order, not the `k`th distinct element.
+Given an integer array `nums` and an integer `k`, return the `k`th largest element in the array.
 
-Implement `KthLargest` class:
+Note that it is the `k`th largest element in the sorted order, not the `k`th distinct element.
 
-- `KthLargest(int k, int[] nums)` Initializes the object with the integer `k` and the stream of integers `nums`.
-- `int add(int val)` Appends the integer `val` to the stream and returns the element representing the `k`th largest element in the stream.
+Can you solve it without sorting?
 
 **Example 1:**
 
 ```
-Input
-["KthLargest", "add", "add", "add", "add", "add"]
-[[3, [4, 5, 8, 2]], [3], [5], [10], [9], [4]]
-Output
-[null, 4, 5, 5, 8, 8]
+Input: nums = [3,2,1,5,6,4], k = 2
+Output: 5
+```
 
-Explanation
-KthLargest kthLargest = new KthLargest(3, [4, 5, 8, 2]);
-kthLargest.add(3);   // return 4
-kthLargest.add(5);   // return 5
-kthLargest.add(10);  // return 5
-kthLargest.add(9);   // return 8
-kthLargest.add(4);   // return 8
+**Example 2:**
+
+```
+Input: nums = [3,2,3,1,2,4,5,5,6], k = 4
+Output: 4
 ```
 
 **Constraints:**
 
-- `1 <= k <= 1000`
-- `0 <= nums.length <= 10^4`
+- `1 <= k <= nums.length <= 10^5`
 - `-10^4 <= nums[i] <= 10^4`
-- `-10^4 <= val <= 10^4`
-- At most `10^4` calls will be made to `add`.
-- It is guaranteed that there will be at least `k` elements in the array when you search for the `k`th element.
