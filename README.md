@@ -1,40 +1,37 @@
-# 1448. Count Good Nodes in Binary Tree
+# 703. Kth Largest Element in a Stream
 
-**Difficulty:** Medium
+**Difficulty:** Easy
 
-Given a binary tree `root`, a node *X* in the tree is named good if in the path from root to *X* there are no nodes with a value greater than *X*.
+Design a class to find the `k`th largest element in a stream. Note that it is the `k`th largest element in the sorted order, not the `k`th distinct element.
 
-Return the number of **good** nodes in the binary tree.
+Implement `KthLargest` class:
+
+- `KthLargest(int k, int[] nums)` Initializes the object with the integer `k` and the stream of integers `nums`.
+- `int add(int val)` Appends the integer `val` to the stream and returns the element representing the `k`th largest element in the stream.
 
 **Example 1:**
 
 ```
-Input: root = [3,1,4,3,null,1,5]
-Output: 4
-Explanation: Nodes in blue are good.
-Root Node (3) is always a good node.
-Node 4 -> (3,4) is the maximum value in the path starting from the root.
-Node 5 -> (3,4,5) is the maximum value in the path
-Node 3 -> (3,1,3) is the maximum value in the path.
-```
+Input
+["KthLargest", "add", "add", "add", "add", "add"]
+[[3, [4, 5, 8, 2]], [3], [5], [10], [9], [4]]
+Output
+[null, 4, 5, 5, 8, 8]
 
-**Example 2:**
-
-```
-Input: root = [3,3,null,4,2]
-Output: 3
-Explanation: Node 2 -> (3, 3, 2) is not good, because "3" is higher than it.
-```
-
-**Example 3:**
-
-```
-Input: root = [1]
-Output: 1
-Explanation: Root is considered as good.
+Explanation
+KthLargest kthLargest = new KthLargest(3, [4, 5, 8, 2]);
+kthLargest.add(3);   // return 4
+kthLargest.add(5);   // return 5
+kthLargest.add(10);  // return 5
+kthLargest.add(9);   // return 8
+kthLargest.add(4);   // return 8
 ```
 
 **Constraints:**
 
-- `The number of nodes in the binary tree is in the range [1, 10^5]`
-- `Each node's value is between [-10^4, 10^4]`
+- `1 <= k <= 1000`
+- `0 <= nums.length <= 10^4`
+- `-10^4 <= nums[i] <= 10^4`
+- `-10^4 <= val <= 10^4`
+- At most `10^4` calls will be made to `add`.
+- It is guaranteed that there will be at least `k` elements in the array when you search for the `k`th element.
